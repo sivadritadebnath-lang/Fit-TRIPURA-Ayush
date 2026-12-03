@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive BMI calculator with metric and imperial units, BMI categories and a healthy-weight reference range.">
+  <meta name="theme-color" content="#102a43">
+  <title>BMI Calculator | SDN Analytics Lab</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="SDN Analytics Lab home">
+      <span class="brand-mark">SDN</span>
+      <span><strong>SDN Analytics Lab</strong><small>Health &amp; Data Tools</small></span>
+    </a>
+    <span class="header-tag">BMI Calculator</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">PERSONAL HEALTH TOOL</p>
+      <h1>Body Mass Index <span>Calculator</span></h1>
+      <p class="lead">Calculate your Body Mass Index (BMI), understand the standard adult BMI category, and view a reference healthy-weight range.</p>
+    </section>
+
+    <section class="calculator-layout" aria-label="BMI calculator">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR MEASUREMENTS</p><h2>Enter your details</h2></div>
+          <span class="step">01</span>
+        </div>
+
+        <div class="unit-switch" role="group" aria-label="Measurement units">
+          <button type="button" class="unit-btn active" id="metricBtn" aria-pressed="true">Metric</button>
+          <button type="button" class="unit-btn" id="imperialBtn" aria-pressed="false">Imperial</button>
+        </div>
+
+        <form id="bmiForm" novalidate>
+          <div class="field-group">
+            <label for="age">Age <span class="muted">(years)</span></label>
+            <input id="age" name="age" type="number" min="2" max="120" placeholder="e.g. 28" inputmode="numeric">
+            <small class="field-hint">This calculator uses adult BMI categories for ages 20 and above.</small>
+          </div>
+
+          <div id="metricFields">
+            <div class="field-group">
+              <label for="heightCm">Height <span class="muted">(cm)</span></label>
+              <input id="heightCm" type="number" min="50" max="250" step="0.1" placeholder="e.g. 170" inputmode="decimal">
+            </div>
+            <div class="field-group">
+              <label for="weightKg">Weight <span class="muted">(kg)</span></label>
+              <input id="weightKg" type="number" min="10" max="500" step="0.1" placeholder="e.g. 68" inputmode="decimal">
+            </div>
+          </div>
+
+          <div id="imperialFields" hidden>
+            <div class="field-group">
+              <label>Height</label>
+              <div class="split-inputs">
+                <div><input id="heightFt" type="number" min="1" max="8" placeholder="Feet" aria-label="Height in feet" inputmode="numeric"><small>feet</small></div>
+                <div><input id="heightIn" type="number" min="0" max="11.9" step="0.1" placeholder="Inches" aria-label="Height in inches" inputmode="decimal"><small>inches</small></div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="weightLb">Weight <span class="muted">(lb)</span></label>
+              <input id="weightLb" type="number" min="22" max="1100" step="0.1" placeholder="e.g. 150" inputmode="decimal">
+            </div>
+          </div>
+
+          <p class="error" id="errorMessage" role="alert" aria-live="polite"></p>
+          <div class="actions">
+            <button class="primary-btn" type="submit">Calculate BMI <span aria-hidden="true">→</span></button>
+            <button class="reset-btn" type="reset" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel result-panel" aria-live="polite">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR RESULT</p><h2>BMI assessment</h2></div>
+          <span class="step">02</span>
+        </div>
+        <div class="empty-result" id="emptyResult">
+          <div class="scale-icon" aria-hidden="true">↗</div>
+          <h3>Your result will appear here</h3>
+          <p>Enter your height and weight, then select <strong>Calculate BMI</strong>.</p>
+        </div>
+        <div class="calculated-result" id="calculatedResult" hidden>
+          <p class="result-label">Your Body Mass Index</p>
+          <div class="bmi-number" id="bmiValue">—</div>
+          <span class="category-pill" id="bmiCategory">—</span>
+          <div class="bmi-scale" aria-label="BMI category scale">
+            <div class="scale-track">
+              <span class="segment under"></span><span class="segment normal"></span><span class="segment over"></span><span class="segment obese"></span>
+            </div>
+            <div class="scale-marker" id="scaleMarker"></div>
+            <div class="scale-labels"><span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span></div>
+          </div>
+          <div class="result-details">
+            <div><span>Healthy-weight reference</span><strong id="healthyRange">—</strong></div>
+            <div><span>BMI formula</span><strong id="formulaText">Weight ÷ height²</strong></div>
+          </div>
+          <p class="result-note" id="resultNote"></p>
+          <button type="button" class="secondary-btn" id="printBtn">Print result</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card">
+        <span class="info-icon">01</span><h3>What is BMI?</h3>
+        <p>BMI is a screening measure calculated from a person's weight and height. It can help identify possible weight-related health risks at population and individual levels.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-icon">02</span><h3>Adult BMI categories</h3>
+        <ul class="category-list">
+          <li><span>Underweight</span><strong>Below 18.5</strong></li>
+          <li><span>Healthy weight</span><strong>18.5–24.9</strong></li>
+          <li><span>Overweight</span><strong>25.0–29.9</strong></li>
+          <li><span>Obesity</span><strong>30.0 or above</strong></li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <span class="info-icon">03</span><h3>Important limitation</h3>
+        <p>BMI does not directly measure body fat or distinguish fat from muscle. Interpretation may differ for children, adolescents, pregnancy, older adults and some athletic or clinical populations.</p>
+      </article>
+    </section>
+
+    <aside class="disclaimer">
+      <strong>Health disclaimer</strong>
+      <p>This tool is for educational and informational purposes only. It does not provide a diagnosis or replace advice from a qualified healthcare professional. For people under 20, BMI should be interpreted using age- and sex-specific growth charts; this adult calculator does not provide that assessment.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>SDN Analytics Lab</strong><span>Digital tools for research, learning and public awareness</span></div>
+    <span>© <span id="year"></span> SDN Analytics Lab</span>
+  </footer>
+</body>
+</html>
